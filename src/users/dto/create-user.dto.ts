@@ -11,8 +11,10 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { SocialsDto } from './socials.dto';
+import { Trim } from '../../common/decorators/trim.decorator';
 
 export class CreateUserDto {
+  @Trim()
   @IsString()
   @IsNotEmpty()
   @MaxLength(50)
