@@ -1,26 +1,94 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, PopulateOptions } from 'mongoose';
+import { UsersService } from '../users/users.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
+import { Task, TaskDocument } from './schemas/task.schema';
+
+const USER_PUBLIC_FIELDS = 'firstName lastName username jobTitle avatarUrl';
+
+const POPULATE_USERS: PopulateOptions[] = [
+  { path: 'createdBy', select: USER_PUBLIC_FIELDS },
+  { path: 'participants', select: USER_PUBLIC_FIELDS },
+];
 
 @Injectable()
 export class TasksService {
-  create(createTaskDto: CreateTaskDto) {
-    return 'This action adds a new task';
+  constructor(
+    @InjectModel(Task.name) private readonly taskModel: Model<Task>,
+    private readonly usersService: UsersService,
+  ) {}
+
+  async create(createTaskDto: CreateTaskDto): Promise<TaskDocument> {
+    const { startDate, endDate, createdBy, participants = [] } = createTaskDto;
+
+    this.assertValidDateRange(startDate, endDate);
+    await this.usersService.ensureExist([createdBy, ...participants]);
+
+    const task = await this.taskModel.create(createTaskDto);
+    return task.populate(POPULATE_USERS);
   }
 
-  findAll() {
-    return `This action returns all tasks`;
+  async findAll(): Promise<TaskDocument[]> {
+    return this.taskModel.find().populate(POPULATE_USERS).exec();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} task`;
+  async findOne(id: string): Promise<TaskDocument> {
+    const task = await this.taskModel
+      .findById(id)
+      .populate(POPULATE_USERS)
+      .exec();
+    if (!task) {
+      throw new NotFoundException(`Task with id "${id}" not found`);
+    }
+    return task;
   }
 
-  update(id: number, updateTaskDto: UpdateTaskDto) {
-    return `This action updates a #${id} task`;
+  async update(
+    id: string,
+    updateTaskDto: UpdateTaskDto,
+  ): Promise<TaskDocument> {
+    const { startDate, endDate } = updateTaskDto;
+
+    if (startDate || endDate) {
+      const current = await this.findOne(id);
+      this.assertValidDateRange(
+        startDate ?? current.startDate,
+        endDate ?? current.endDate,
+      );
+    }
+
+    const task = await this.taskModel
+      .findByIdAndUpdate(id, updateTaskDto, {
+        returnDocument: 'after',
+        runValidators: true,
+      })
+      .populate(POPULATE_USERS)
+      .exec();
+    if (!task) {
+      throw new NotFoundException(`Task with id "${id}" not found`);
+    }
+    return task;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} task`;
+  async remove(id: string): Promise<void> {
+    const task = await this.taskModel.findByIdAndDelete(id).exec();
+    if (!task) {
+      throw new NotFoundException(`Task with id "${id}" not found`);
+    }
+  }
+
+  private assertValidDateRange(
+    startDate: string | Date,
+    endDate: string | Date,
+  ): void {
+    if (new Date(endDate) <= new Date(startDate)) {
+      throw new BadRequestException('endDate must be after startDate');
+    }
   }
 }
