@@ -42,7 +42,6 @@ export class UsersService {
     const { socials, ...fields } = updateUserDto;
     const changes: Record<string, unknown> = { ...fields };
 
-    // Atualiza cada rede social individualmente, sem apagar as que não vieram
     if (socials) {
       for (const [network, handle] of Object.entries(socials)) {
         changes[`socials.${network}`] = handle;
@@ -51,7 +50,7 @@ export class UsersService {
 
     try {
       const user = await this.userModel
-        .findByIdAndUpdate(id, changes, { new: true, runValidators: true })
+        .findByIdAndUpdate(id, changes, { returnDocument: 'after', runValidators: true })
         .exec();
       if (!user) {
         throw new NotFoundException(`User with id "${id}" not found`);
@@ -59,6 +58,23 @@ export class UsersService {
       return user;
     } catch (error) {
       this.handleDuplicateKey(error);
+    }
+  }
+
+  async ensureExist(ids: string[]): Promise<void> {
+    const uniqueIds = [...new Set(ids)];
+    const found = await this.userModel
+      .find({ _id: { $in: uniqueIds } })
+      .select('_id')
+      .lean()
+      .exec();
+
+    if (found.length !== uniqueIds.length) {
+      const foundIds = new Set(found.map((user) => user._id.toString()));
+      const missingIds = uniqueIds.filter((id) => !foundIds.has(id));
+      throw new NotFoundException(
+        `User(s) not found: ${missingIds.join(', ')}`,
+      );
     }
   }
 
