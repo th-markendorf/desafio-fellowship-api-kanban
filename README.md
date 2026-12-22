@@ -86,6 +86,12 @@ Os campos `jobTitle`, `avatarUrl` e `socials` são opcionais.
 
 Os campos `status` e `coverImageUrl` (URL de uma imagem de capa) são opcionais.
 
+### Testando com o Postman
+
+Para testar no Postman, importe o arquivo [postman_collection.json](postman_collection.json) e envie as requisições na ordem em que aparecem, ou use **Run** para executar todas. 
+
+**OBS**: Os ids são guardados automaticamente em variáveis.
+
 ## Rotas
 
 ### Usuários

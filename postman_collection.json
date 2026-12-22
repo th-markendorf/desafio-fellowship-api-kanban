@@ -1,0 +1,1053 @@
+{
+  "info": {
+    "_postman_id": "eb1d94d6-b5ee-46bc-b701-d6b126832a21",
+    "name": "desafio-fellowship-api-kanban",
+    "description": "Requisições da API Kanban - Projeto desenvolvido no Desafio 01 do Fellowship da Compass UOL, trilha Fullstack com TypeScript.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48237539"
+  },
+  "item": [
+    {
+      "name": "Usuários",
+      "item": [
+        {
+          "name": "Criar usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('userId', pm.response.json()._id);",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('userEmail', pm.response.json().email);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.{{$timestamp}}@example.com\",\n  \"username\": \"john_{{$timestamp}}\",\n  \"jobTitle\": \"Desenvolvedor\",\n  \"avatarUrl\": \"https://example.com/john.png\",\n  \"socials\": {\n    \"twitter\": \"johndoe\",\n    \"instagram\": \"johndoe\",\n    \"linkedin\": \"johndoe\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/users",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Guarda o id em `userId`. O e-mail e o username usam a hora atual, para não repetir a cada envio."
+          },
+          "response": []
+        },
+        {
+          "name": "Criar segundo usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('secondUserId', pm.response.json()._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Maria\",\n  \"lastName\": \"Silva\",\n  \"email\": \"maria.{{$timestamp}}@example.com\",\n  \"username\": \"maria_{{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/users",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Guarda o id em `secondUserId`, usado para adicionar e remover participantes. Envia só os campos obrigatórios."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar usuários",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/users",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/users/{{userId}}",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobTitle\": \"Tech Lead\",\n  \"socials\": {\n    \"linkedin\": \"john-doe\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/users/{{userId}}",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Atualiza apenas os campos enviados. As outras redes sociais são mantidas."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tarefas",
+      "item": [
+        {
+          "name": "Criar tarefa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('taskId', pm.response.json()._id);",
+                  "pm.test('Começa em to_do com 0%', () => pm.expect(pm.response.json().status === 'to_do' && pm.response.json().progress === 0).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Criar a API\",\n  \"description\": \"Desenvolver a API do quadro Kanban\",\n  \"priority\": \"high\",\n  \"createdBy\": \"{{userId}}\",\n  \"participants\": [\n    \"{{userId}}\"\n  ],\n  \"startDate\": \"2026-01-10T09:00:00Z\",\n  \"endDate\": \"2026-01-20T18:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            },
+            "description": "Precisa de um usuário criado antes. Guarda o id em `taskId`.\n\n`priority`: `low`, `mid` ou `high`. `status` é opcional: `to_do`, `in_progress` ou `done`."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar tarefas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/tasks",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar tarefa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar tarefa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Criar a API do Kanban\",\n  \"priority\": \"mid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}"
+              ]
+            },
+            "description": "Atualiza título, descrição, prioridade, datas ou capa. Status, progresso e participantes têm rotas próprias."
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar progresso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"progress\": 40\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/progress",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "progress"
+              ]
+            },
+            "description": "Número inteiro de 0 a 100."
+          },
+          "response": []
+        },
+        {
+          "name": "Mover para In Progress",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/status",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mover para Done",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Recebe 100% e completedAt', () => pm.expect(pm.response.json().progress === 100 && !!pm.response.json().completedAt).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/status",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "status"
+              ]
+            },
+            "description": "Ao entrar em `done`, a tarefa recebe 100% de progresso e a data de conclusão."
+          },
+          "response": []
+        },
+        {
+          "name": "Alterar progresso em Done (erro 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"progress\": 60\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/progress",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "progress"
+              ]
+            },
+            "description": "O progresso não pode ser alterado enquanto a tarefa está em `done`."
+          },
+          "response": []
+        },
+        {
+          "name": "Voltar para To Do",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Mantém 100% e remove completedAt', () => pm.expect(pm.response.json().progress === 100 && !pm.response.json().completedAt).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"to_do\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/status",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "status"
+              ]
+            },
+            "description": "Ao sair de `done`, o progresso continua em 100% e a data de conclusão é removida."
+          },
+          "response": []
+        },
+        {
+          "name": "Adicionar participante",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Tem 2 participantes', () => pm.expect(pm.response.json().participants.length === 2).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participants\": [\n    \"{{secondUserId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/participants",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "participants"
+              ]
+            },
+            "description": "Quem já participa da tarefa não é duplicado."
+          },
+          "response": []
+        },
+        {
+          "name": "Remover participante",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/participants/{{secondUserId}}",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "participants",
+                "{{secondUserId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remover o último participante (erro 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/participants/{{userId}}",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "participants",
+                "{{userId}}"
+              ]
+            },
+            "description": "Toda tarefa precisa de pelo menos um participante."
+          },
+          "response": []
+        },
+        {
+          "name": "Remover tarefa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}"
+              ]
+            },
+            "description": "Depois desta requisição, crie outra tarefa para continuar testando."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Validações e erros",
+      "item": [
+        {
+          "name": "Usuário com e-mail inválido (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john\",\n  \"username\": \"john_{{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/users",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Usuário com e-mail repetido (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"{{userEmail}}\",\n  \"username\": \"john_{{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/users",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Usa o e-mail do usuário criado em \"Criar usuário\"."
+          },
+          "response": []
+        },
+        {
+          "name": "Usuário inexistente (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/users/000000000000000000000000",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "users",
+                "000000000000000000000000"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Id em formato inválido (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/users/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tarefa sem participantes (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Criar a API\",\n  \"description\": \"Desenvolver a API do quadro Kanban\",\n  \"priority\": \"high\",\n  \"createdBy\": \"{{userId}}\",\n  \"participants\": [],\n  \"startDate\": \"2026-01-10T09:00:00Z\",\n  \"endDate\": \"2026-01-20T18:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tarefa com criador inexistente (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Criar a API\",\n  \"description\": \"Desenvolver a API do quadro Kanban\",\n  \"priority\": \"high\",\n  \"createdBy\": \"000000000000000000000000\",\n  \"participants\": [\n    \"{{userId}}\"\n  ],\n  \"startDate\": \"2026-01-10T09:00:00Z\",\n  \"endDate\": \"2026-01-20T18:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tarefa com término antes do início (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Criar a API\",\n  \"description\": \"Desenvolver a API do quadro Kanban\",\n  \"priority\": \"high\",\n  \"createdBy\": \"{{userId}}\",\n  \"participants\": [\n    \"{{userId}}\"\n  ],\n  \"startDate\": \"2026-01-10T09:00:00Z\",\n  \"endDate\": \"2026-01-01T09:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Status fora do Kanban (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"blocked\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/status",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Progresso acima de 100 (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"progress\": 101\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks/{{taskId}}/progress",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "progress"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Campo desconhecido (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Criar a API\",\n  \"description\": \"Desenvolver a API do quadro Kanban\",\n  \"priority\": \"high\",\n  \"createdBy\": \"{{userId}}\",\n  \"participants\": [\n    \"{{userId}}\"\n  ],\n  \"startDate\": \"2026-01-10T09:00:00Z\",\n  \"endDate\": \"2026-01-20T18:00:00Z\",\n  \"color\": \"blue\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domain}}/tasks",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "domain",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "userEmail",
+      "value": ""
+    },
+    {
+      "key": "secondUserId",
+      "value": ""
+    },
+    {
+      "key": "taskId",
+      "value": ""
+    }
+  ]
+}
