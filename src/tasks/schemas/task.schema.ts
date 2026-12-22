@@ -40,6 +40,9 @@ export class Task {
   @Prop({ required: true })
   endDate: Date;
 
+  @Prop()
+  completedAt?: Date;
+
   @Prop({ trim: true })
   coverImageUrl?: string;
 }

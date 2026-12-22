@@ -1,4 +1,5 @@
 import {
+  ArrayMinSize,
   ArrayUnique,
   IsArray,
   IsEnum,
@@ -37,11 +38,11 @@ export class CreateTaskDto {
   @IsMongoId()
   createdBy: string;
 
-  @IsOptional()
   @IsArray()
+  @ArrayMinSize(1)
   @ArrayUnique()
   @IsMongoId({ each: true })
-  participants?: string[];
+  participants: string[];
 
   @IsISO8601({ strict: true })
   startDate: string;
@@ -53,4 +54,4 @@ export class CreateTaskDto {
   @IsOptional()
   @IsUrl()
   coverImageUrl?: string;
-} 
+}
