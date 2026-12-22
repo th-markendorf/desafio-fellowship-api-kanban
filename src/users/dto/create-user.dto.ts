@@ -20,6 +20,7 @@ export class CreateUserDto {
   @MaxLength(50)
   firstName: string;
 
+  @Trim()
   @IsString()
   @IsNotEmpty()
   @MaxLength(50)
