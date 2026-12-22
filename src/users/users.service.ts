@@ -50,7 +50,10 @@ export class UsersService {
 
     try {
       const user = await this.userModel
-        .findByIdAndUpdate(id, changes, { returnDocument: 'after', runValidators: true })
+        .findByIdAndUpdate(id, changes, {
+          returnDocument: 'after',
+          runValidators: true,
+        })
         .exec();
       if (!user) {
         throw new NotFoundException(`User with id "${id}" not found`);
